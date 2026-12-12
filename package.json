@@ -1,0 +1,18 @@
+{
+  "name": "investwise",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": ["apps/*", "services/*", "packages/*"],
+  "scripts": {
+    "dev": "concurrently -n api,portfolio,learn -c blue,green,magenta \"npm run dev -w @investwise/api\" \"npm run dev -w @investwise/portfolio-web\" \"npm run dev -w @investwise/learn-web\"",
+    "dev:api": "npm run dev -w @investwise/api",
+    "dev:portfolio": "npm run dev -w @investwise/portfolio-web",
+    "dev:learn": "npm run dev -w @investwise/learn-web",
+    "build": "npm run build -w @investwise/api && npm run build -w @investwise/portfolio-web && npm run build -w @investwise/learn-web",
+    "db:generate": "npm run db:generate -w @investwise/api",
+    "db:migrate": "npm run db:migrate -w @investwise/api",
+    "db:seed": "npm run db:seed -w @investwise/api"
+  },
+  "devDependencies": { "concurrently": "^9.1.2", "typescript": "^5.7.3" },
+  "engines": { "node": ">=20.11.0" }
+}
