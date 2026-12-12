@@ -1,0 +1,8 @@
+{
+  "name": "@investwise/learn-web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "dev": "next dev -p 3001", "build": "next build", "start": "next start -p 3001" },
+  "dependencies": { "next": "^15.1.4", "react": "^19.0.0", "react-dom": "^19.0.0" },
+  "devDependencies": { "@types/node": "^22.10.5", "@types/react": "^19.0.6", "@types/react-dom": "^19.0.3" }
+}
