@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: investwise-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: investwise
+      POSTGRES_PASSWORD: investwise_dev
+      POSTGRES_DB: investwise
+    ports: ["5432:5432"]
+    volumes: ["investwise_pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U investwise -d investwise"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  redis:
+    image: redis:7-alpine
+    container_name: investwise-redis
+    restart: unless-stopped
+    ports: ["6379:6379"]
+    volumes: ["investwise_redisdata:/data"]
+volumes:
+  investwise_pgdata:
+  investwise_redisdata:
